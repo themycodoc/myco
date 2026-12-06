@@ -1,16 +1,18 @@
 import type { PublicReview, ReviewSummary } from "@/lib/reviews";
 
 /**
- * VOORBEELDREVIEWS — alleen om de opmaak te beoordelen tijdens het bouwen.
+ * VOORBEELDREVIEWS — verzonnen teksten, niet van klanten.
  *
- * Deze teksten zijn verzonnen en komen niet van klanten. Ze worden daarom:
- *  - alleen getoond buiten productie (`npm run dev`), nooit op de live site;
- *  - alleen getoond zolang er nog geen echte, goedgekeurde review is;
- *  - niet meegeteld in de sterren voor Google (JSON-LD) en zonder het label "Geverifieerde aankoop".
- *
- * Verzonnen reviews als echte klantervaringen tonen is in de EU verboden (misleidende handelspraktijk).
+ * Ze worden getoond zolang er nog geen echte, goedgekeurde review is, zodat
+ * je ziet hoe het blok eruitziet. Op de live site staat er altijd zichtbaar
+ * bij dat het voorbeelden zijn (zie `demoReviewsLabelled`): verzonnen reviews
+ * als echte klantervaringen tonen is in de EU verboden.
+ * Ze tellen niet mee in de sterren voor Google (JSON-LD) en verdwijnen
+ * vanzelf bij de eerste echte review.
  */
-export const demoReviewsEnabled = process.env.NODE_ENV !== "production";
+export const demoReviewsEnabled = true;
+/** Live altijd met het label "Voorbeeld"; lokaal (alleen jij kijkt) zonder. */
+export const demoReviewsLabelled = process.env.NODE_ENV === "production";
 
 const day = (iso: string) => new Date(`${iso}T10:00:00+01:00`);
 

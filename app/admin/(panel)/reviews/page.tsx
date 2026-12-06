@@ -19,6 +19,9 @@ export default async function ReviewsPage() {
   return (
     <>
       <h1>Reviews</h1>
+      <p style={{ marginBottom: 16 }}>
+        <Link href="/admin/reviews/voorbeeld">Bekijk hoe het reviewblok eruitziet met reviews →</Link>
+      </p>
       <p className="notice">
         <b>Zo werkt het</b>
         Reviews komen alleen van klanten met een betaalde bestelling. Keur ook kritische reviews goed: afwijzen mag alleen bij scheldwoorden, persoonsgegevens of reclame. Alleen positieve reviews tonen is misleidend en niet toegestaan.

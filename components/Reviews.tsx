@@ -5,7 +5,7 @@ import { ReviewScroller } from "@/components/ReviewScroller";
 import { ReviewPhoto } from "@/components/ReviewPhoto";
 import { getApprovedReviews, getReviewSummary } from "@/lib/reviews";
 import { product } from "@/lib/shop-config";
-import { demoReviews, demoReviewsEnabled, demoSummary } from "@/lib/demo-reviews";
+import { demoReviews, demoReviewsEnabled, demoReviewsLabelled, demoSummary } from "@/lib/demo-reviews";
 
 const DATE = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Amsterdam" });
 
@@ -13,11 +13,13 @@ export const REVIEW_POLICY =
   "Alleen klanten met een betaalde bestelling krijgen een uitnodiging om een review te schrijven. We plaatsen positieve én negatieve reviews en controleren ze alleen op taalgebruik en privacy.";
 
 /** Reviewblok. `compact` (homepage) toont de samenvatting en de drie nieuwste reviews. */
-export async function Reviews({ compact = false }: { compact?: boolean }) {
+export async function Reviews({ compact = false, preview = false }: { compact?: boolean; preview?: boolean }) {
   let [summary, reviews] = await Promise.all([getReviewSummary(), getApprovedReviews(compact ? 3 : 60)]);
 
   // Voorbeeldreviews: alleen lokaal en alleen zolang er geen echte reviews zijn (zie lib/demo-reviews.ts).
-  const demo = demoReviewsEnabled && summary.count === 0;
+  // `preview` wordt alleen gebruikt op de voorbeeldpagina in het beheer (achter de login).
+  const demo = preview || (demoReviewsEnabled && summary.count === 0);
+  const labelled = demo && !preview && demoReviewsLabelled;
   if (demo) {
     summary = demoSummary();
     reviews = compact ? demoReviews.slice(0, 3) : demoReviews;
@@ -38,6 +40,11 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="reviews">
+      {labelled ? (
+        <p className="rv-demo" role="note">
+          <b>Voorbeeldreviews.</b> We zijn nog niet gestart met verkopen; dit zijn voorbeeldteksten en geen ervaringen van klanten. Zodra de eerste klanten een review schrijven, lees je die hier.
+        </p>
+      ) : null}
       <div className="rv-summary">
         <div className="rv-score">
           <strong>{summary.average.toFixed(1).replace(".", ",")}</strong>
@@ -69,7 +76,9 @@ export async function Reviews({ compact = false }: { compact?: boolean }) {
               <p>{r.text}</p>
               <footer>
                 <b>{r.name}</b>
-                {demo ? null : (
+                {demo ? (
+                  labelled ? <span className="rv-demo-tag">Voorbeeld</span> : null
+                ) : (
                   <span className="rv-verified">
                     <Icon name="check" />
                     Geverifieerde aankoop
