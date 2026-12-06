@@ -850,3 +850,14 @@ h1, h2, h3, p, li, dd, td, a { overflow-wrap: break-word; }
 .rv-arrow:disabled { opacity: 0; pointer-events: none; }
 @media (max-width: 1280px) { .rv-arrow--prev { left: 6px; } .rv-arrow--next { right: 6px; } }
 @media (max-width: 560px) { .rv-arrow { width: 44px; height: 44px; } .rv-arrow--prev { left: -6px; } .rv-arrow--next { right: -6px; } }
+
+/* Prijs per pakket in de pakketkeuze */
+.opt__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 4px; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.opt__price s { font-weight: 400; font-size: .82rem; color: var(--muted); }
+.opt__price em { font-style: normal; font-weight: 700; font-size: .75rem; color: var(--moss); }
+@media (max-width: 880px) {
+  .opt label { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; }
+  .opt__title { grid-column: 1; }
+  .opt__desc { grid-column: 1; }
+  .opt__price { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; flex-direction: column; align-items: flex-end; gap: 0; }
+}

@@ -86,8 +86,13 @@ export function BuyBox({ variants }: { variants: PricedVariant[] }) {
                   <input type="radio" name="pakket" id={`pakket-${v.sku}`} value={v.sku} checked={v.sku === variant.sku} onChange={() => setSku(v.sku)} />
                   <label htmlFor={`pakket-${v.sku}`}>
                     <span className="opt__title">{bagsLabel(v.bags)}</span>
+                    <span className="opt__price">
+                      {formatEuro(v.priceCents)}
+                      {save ? <s>{formatEuro(v.compareAtCents ?? 0)}</s> : null}
+                      {save ? <em>−{save}%</em> : null}
+                    </span>
                     <span className="opt__desc">
-                      {v.bags * product.cupsPerBag} cups{save ? ` · −${save}%` : ""}
+                      {v.bags * product.cupsPerBag} cups · {formatEuro(Math.round(v.priceCents / (v.bags * product.cupsPerBag)))} per kop
                     </span>
                   </label>
                 </div>
