@@ -39,7 +39,7 @@ Controles: `npm run typecheck`, `npm test`, `npm run build`.
 ## Zo werkt het
 
 - **Prijzen en voorraad** beheer je in `/admin/producten`. De server rekent elke bestelling zelf na.
-- **Bestellingen**: na betaling (Mollie-webhook, plus elk kwartier een controle) gaat de voorraad omlaag
+- **Bestellingen**: na betaling (Mollie-webhook, plus één keer per dag een controle) gaat de voorraad omlaag
   en krijgt de klant een bevestiging. In `/admin/bestellingen` vul je de track & trace in.
 - **Reviews**: alleen klanten met een betaalde bestelling krijgen, een paar dagen na verzending, een
   persoonlijke link. Reviews verschijnen pas na goedkeuring. Plaats ook kritische reviews.

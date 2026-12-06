@@ -12,7 +12,7 @@ const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 
 /**
- * Vangnet (elke 15 minuten): haalt gemiste webhooks in, stuurt bevestigingen
+ * Vangnet (dagelijks; Vercel Hobby staat maximaal één run per dag toe): haalt gemiste webhooks in, stuurt bevestigingen
  * die eerder niet verstuurd konden worden en ruimt verlopen gegevens op.
  */
 export async function GET(request: Request) {
