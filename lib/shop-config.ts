@@ -14,8 +14,8 @@ export const business = {
   zipCode: "",
   city: "",
   country: "Nederland",
-  kvk: "",
-  vatNumber: "",
+  kvk: "93769865",
+  vatNumber: "NL005041113B60",
   socials: { instagram: "", tiktok: "", facebook: "" },
 } as const;
 
