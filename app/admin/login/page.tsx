@@ -26,7 +26,13 @@ async function login(formData: FormData) {
   dummyHash ??= hashPassword("niet-bestaand-account");
   const valid = await verifyPassword(password, user?.passwordHash ?? (await dummyHash));
   if (!user || !valid) redirect("/admin/login?fout=1");
-  await createSession(user);
+  try {
+    await createSession(user);
+  } catch (error) {
+    // Vrijwel altijd: AUTH_SECRET ontbreekt of is korter dan 32 tekens.
+    console.error("[admin-login] sessie aanmaken mislukt", error);
+    redirect("/admin/login?fout=config");
+  }
   redirect("/admin");
 }
 
@@ -41,7 +47,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <p className="notice notice--error" role="alert">
             {fout === "limiet"
               ? "Te veel pogingen. Probeer het over een kwartier opnieuw."
-              : fout === "db"
+              : fout === "config"
+                ? "Je gegevens kloppen, maar AUTH_SECRET ontbreekt in Vercel of is korter dan 32 tekens. Voeg hem toe en deploy opnieuw."
+                : fout === "db"
                 ? "De database is niet bereikbaar. Controleer DATABASE_URL en de logs in Vercel."
                 : "E-mailadres of wachtwoord klopt niet."}
           </p>
