@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Een pakket dat de klant kan kopen (1, 2 of 3 zakken). Alle bedragen in centen.
+model Variant {
+  id             String      @id @default(cuid())
+  sku            String      @unique // "1x" | "2x" | "3x"
+  name           String // "Proberen"
+  label          String // "1 zak · 150 g · 30 cups"
+  bags           Int
+  priceCents     Int
+  compareAtCents Int?
+  active         Boolean     @default(true)
+  sort           Int         @default(0)
+  orderItems     OrderItem[]
+}
+
+// Voorraad in losse zakken; elk pakket boekt `bags` × aantal af.
+model Inventory {
+  id   String @id @default("main")
+  bags Int    @default(0)
+}
+
+model Order {
+  id                 String    @id @default(cuid())
+  orderNumber        String    @unique
+  // Niet-raadbare token voor de bedankpagina.
+  publicToken        String    @unique
+  // open | paid | failed | canceled | expired | partially_refunded | refunded | review
+  status             String    @default("open")
+  subtotalCents      Int
+  discountCents      Int       @default(0)
+  discountCode       String?
+  shippingCents      Int
+  totalCents         Int
+  vatCents           Int
+  molliePaymentId    String?
+  mollieCheckoutUrl  String?   @db.Text
+  paymentMethod      String?
+  paidAt             DateTime?
+  confirmationSentAt DateTime?
+  // pending | shipped | delivered | returned
+  fulfillmentStatus  String    @default("pending")
+  trackingCode       String?
+  trackingUrl        String?
+  shippedAt          DateTime?
+  // Review-uitnodiging: token in de mail, één review per bestelling.
+  reviewToken        String?   @unique
+  reviewInviteSentAt DateTime?
+  adminNote          String?   @db.Text
+  // Dubbele submit met dezelfde sleutel + inhoud hergebruikt de open order.
+  idempotencyKey     String?   @unique
+  fingerprint        String?
+  firstName          String
+  lastName           String
+  email              String
+  phone              String    @default("")
+  street             String
+  houseNumber        String
+  zipCode            String
+  city               String
+  country            String    @default("NL")
+  items              OrderItem[]
+  review             Review?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([status])
+  @@index([fulfillmentStatus])
+  @@index([createdAt])
+  @@index([email])
+  @@index([molliePaymentId])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  variantId String
+  name      String // snapshot
+  bags      Int
+  quantity  Int
+  unitCents Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant   Variant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([variantId])
+}
+
+model Coupon {
+  code             String    @id // altijd hoofdletters
+  percent          Int
+  active           Boolean   @default(true)
+  minSubtotalCents Int       @default(0)
+  expiresAt        DateTime?
+  maxUses          Int?
+  uses             Int       @default(0)
+  createdAt        DateTime  @default(now())
+}
+
+// Alleen van echte bestellingen (via reviewToken). Zichtbaar na goedkeuring.
+model Review {
+  id          String    @id @default(cuid())
+  orderId     String    @unique
+  name        String
+  rating      Int
+  title       String?
+  text        String    @db.Text
+  photoUrl    String?   @db.Text
+  // pending | approved | rejected
+  status      String    @default("pending")
+  createdAt   DateTime  @default(now())
+  publishedAt DateTime?
+  order       Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status, publishedAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// Double opt-in: pas na bevestiging krijgt iemand mail.
+model NewsletterSubscriber {
+  email          String    @id
+  token          String    @unique // bevestigen én afmelden
+  confirmedAt    DateTime?
+  unsubscribedAt DateTime?
+  createdAt      DateTime  @default(now())
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime
+
+  @@index([resetAt])
+}
+
+model AdminUser {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  passwordHash      String
+  passwordChangedAt DateTime  @default(now())
+  createdAt         DateTime  @default(now())
+}
