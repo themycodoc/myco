@@ -197,7 +197,7 @@ export default async function HomePage() {
 
       <section className="section--tight border-y">
         <div className="container usps">
-          <div className="usp reveal"><Icon name="truck" /><div><b>Snel in huis</b><span>Voor {shipping.orderCutoff} besteld, morgen bezorgd</span></div></div>
+          <div className="usp reveal"><Icon name="truck" /><div><b>Snel in huis</b><span>{shipping.deliveryPromise}</span></div></div>
           <div className="usp reveal" data-delay="1"><Icon name="shield" /><div><b>Veilig betalen</b><span>iDEAL, Bancontact, creditcard</span></div></div>
           <div className="usp reveal" data-delay="2"><Icon name="box" /><div><b>{shipping.returnDays} dagen bedenktijd</b><span>Ongeopend retour</span></div></div>
           <div className="usp reveal" data-delay="3"><Icon name="leaf" /><div><b>Puur &amp; natuurlijk</b><span>Zonder toegevoegde suikers</span></div></div>

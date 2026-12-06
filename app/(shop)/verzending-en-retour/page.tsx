@@ -17,7 +17,7 @@ export default function Page() {
       <ul>
         <li>We verzenden met {shipping.carrier} naar {Object.values(shipping.countries).join(" en ")}.</li>
         <li>Verzendkosten: {formatEuro(shipping.costCents)} per bestelling. Vanaf {formatEuro(shipping.freeFromCents)} verzenden we gratis.</li>
-        <li>{shipping.deliveryPromise} in Nederland. {shipping.deliveryBE}.</li>
+        <li>{shipping.deliveryPromise} in Nederland en België.</li>
         <li>Zodra je pakket onderweg is, ontvang je een mail met de track &amp; trace.</li>
       </ul>
       <p>Is je pakket beschadigd of niet aangekomen? <Link href="/contact">Laat het ons weten</Link>, dan lossen we het op.</p>

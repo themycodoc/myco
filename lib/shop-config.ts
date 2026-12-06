@@ -28,9 +28,7 @@ export const shipping = {
   carrier: "PostNL",
   /** Btw-tarief voor voedingsmiddelen (laag tarief). Laat je boekhouder dit bevestigen. */
   vatRatePercent: 9,
-  orderCutoff: "22:00",
-  deliveryPromise: "Voor 22:00 besteld (werkdagen), morgen in huis",
-  deliveryBE: "België: 1–2 werkdagen",
+  deliveryPromise: "Levering binnen 1–2 werkdagen",
   returnDays: 14,
   /** Zoveel dagen na verzending vragen we om een review. */
   reviewInviteAfterDays: 10,

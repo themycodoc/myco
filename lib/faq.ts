@@ -33,7 +33,7 @@ export const faqGroups: FaqGroup[] = [
     title: "Verzending & retour",
     items: [
       { q: "Wat zijn de verzendkosten?", a: `Gratis verzending vanaf ${formatEuro(shipping.freeFromCents)}. Daaronder betaal je ${formatEuro(shipping.costCents)} voor thuisbezorging met ${shipping.carrier}.` },
-      { q: "Hoe snel wordt mijn bestelling geleverd?", a: `${shipping.deliveryPromise} in Nederland. ${shipping.deliveryBE}. Zodra je pakket onderweg is, krijg je een mail met de track & trace.` },
+      { q: "Hoe snel wordt mijn bestelling geleverd?", a: `${shipping.deliveryPromise} in Nederland en België. Zodra je pakket onderweg is, krijg je een mail met de track & trace.` },
       { q: "Naar welke landen verzenden jullie?", a: "We verzenden naar Nederland en België." },
       { q: "Kan ik mijn bestelling retourneren?", a: `Ja, je hebt ${shipping.returnDays} dagen bedenktijd na ontvangst. Omdat het een voedingsmiddel is, kunnen we alleen ongeopende, verzegelde zakken terugnemen. Neem contact met ons op, dan regelen we het.` },
     ],

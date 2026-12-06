@@ -19,7 +19,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Mushroom Koffie 7-in-1 kopen",
-  description: "Instant Arabica koffie met 7 functionele paddenstoelen. 150 g, goed voor 30 cups. Gratis verzending vanaf €40 en voor 22:00 besteld, morgen in huis.",
+  description: "Instant Arabica koffie met 7 functionele paddenstoelen. 150 g, goed voor 30 cups. Gratis verzending vanaf €40 en levering binnen 1–2 werkdagen.",
   alternates: { canonical: `/${product.slug}` },
 };
 
@@ -118,7 +118,7 @@ export default async function ProductPage() {
               <details>
                 <summary>Verzending &amp; retour</summary>
                 <div className="acc__body">
-                  {shipping.deliveryPromise} in Nederland. {shipping.deliveryBE}. Gratis verzending vanaf {formatEuro(shipping.freeFromCents)}, daaronder {formatEuro(shipping.costCents)}. Ongeopende zakken kun je binnen {shipping.returnDays} dagen retourneren. <Link href="/verzending-en-retour">Meer over verzending en retour</Link>.
+                  {shipping.deliveryPromise} in Nederland en België. Gratis verzending vanaf {formatEuro(shipping.freeFromCents)}, daaronder {formatEuro(shipping.costCents)}. Ongeopende zakken kun je binnen {shipping.returnDays} dagen retourneren. <Link href="/verzending-en-retour">Meer over verzending en retour</Link>.
                 </div>
               </details>
             </div>

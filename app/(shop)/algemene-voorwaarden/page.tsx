@@ -32,7 +32,7 @@ export default function Page() {
       <p>Betalen gaat vooraf via onze betaalprovider Mollie, met de betaalmethoden die bij het afrekenen worden getoond.</p>
 
       <h2>6. Levering</h2>
-      <p>We leveren in Nederland en België. {shipping.deliveryPromise} (Nederland). Lukt leveren binnen 30 dagen niet, dan laten we het je weten en mag je de bestelling kosteloos annuleren. Het risico van beschadiging of vermissing ligt bij ons tot het pakket bij jou is afgeleverd.</p>
+      <p>We leveren in Nederland en België. {shipping.deliveryPromise}. Lukt leveren binnen 30 dagen niet, dan laten we het je weten en mag je de bestelling kosteloos annuleren. Het risico van beschadiging of vermissing ligt bij ons tot het pakket bij jou is afgeleverd.</p>
 
       <h2>7. Herroepingsrecht</h2>
       <p>Je hebt {shipping.returnDays} dagen bedenktijd. Voor verzegelde voedingsmiddelen vervalt dit recht zodra de verzegeling is verbroken. De volledige regeling staat op <Link href="/verzending-en-retour">Verzending &amp; retour</Link>.</p>
