@@ -15,7 +15,11 @@ let dummyHash: Promise<string> | null = null;
 async function login(formData: FormData) {
   "use server";
   // Bij een databasefout weigert de limiter (failOpen = false): liever even niet inloggen dan onbeperkt raden.
-  if (!(await rateLimitIp("admin-login", 6, 15 * 60_000, false))) redirect("/admin/login?fout=limiet");
+  if (!(await rateLimitIp("admin-login", 6, 15 * 60_000, false))) {
+    // Onderscheid een echte blokkade van een database die niet antwoordt.
+    const dbOk = await prisma.rateLimit.count().then(() => true, () => false);
+    redirect(dbOk ? "/admin/login?fout=limiet" : "/admin/login?fout=db");
+  }
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const user = email ? await prisma.adminUser.findUnique({ where: { email } }) : null;
@@ -35,7 +39,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <h1>Beheer</h1>
         {fout ? (
           <p className="notice notice--error" role="alert">
-            {fout === "limiet" ? "Te veel pogingen. Probeer het over een kwartier opnieuw." : "E-mailadres of wachtwoord klopt niet."}
+            {fout === "limiet"
+              ? "Te veel pogingen. Probeer het over een kwartier opnieuw."
+              : fout === "db"
+                ? "De database is niet bereikbaar. Controleer DATABASE_URL en de logs in Vercel."
+                : "E-mailadres of wachtwoord klopt niet."}
           </p>
         ) : null}
         <form action={login} className="card" style={{ display: "grid", gap: 14 }}>

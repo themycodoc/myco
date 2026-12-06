@@ -24,6 +24,11 @@ async function main() {
     }
   }
 
+  // Een nieuwe deploy heft een blokkade op de beheer-login op (handig als je jezelf hebt buitengesloten).
+  await prisma.rateLimit.deleteMany({ where: { key: { startsWith: "admin-login:" } } });
+
+  const admins = await prisma.adminUser.count();
+  console.log(`Beheeraccounts in de database: ${admins}${admins ? "" : " — zet ADMIN_EMAIL en ADMIN_PASSWORD en deploy opnieuw."}`);
   console.log("Seed klaar: 3 pakketten, voorraad (0 als nieuw) en kortingscode WELKOM10.");
 }
 
