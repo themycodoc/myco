@@ -37,7 +37,6 @@ export function Footer() {
               <li><Link href={`/${product.slug}`}>Mushroom Koffie 7-in-1</Link></li>
               <li><Link href={`/${product.slug}?pakket=2x`}>Duo-pack</Link></li>
               <li><Link href={`/${product.slug}?pakket=3x`}>Trio-pack</Link></li>
-              <li><Link href={`/${product.slug}#reviews`}>Reviews</Link></li>
             </ul>
           </div>
           <div>

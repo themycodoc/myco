@@ -8,7 +8,6 @@ import { Icon } from "@/components/Icons";
 import { Gallery, type GalleryImage } from "@/components/Gallery";
 import { BuyBox } from "@/components/BuyBox";
 import { Faq } from "@/components/Faq";
-import { Reviews } from "@/components/Reviews";
 import { getCatalog } from "@/lib/catalog";
 import { getReviewSummary } from "@/lib/reviews";
 import { productFaq } from "@/lib/faq";
@@ -137,16 +136,6 @@ export default async function ProductPage() {
             <div className="step" style={{ borderColor: "var(--sand)" }}><div className="step__n">02</div><h3>80–100 ml water</h3><p className="muted">Heet voor een klassieke kop, koud voor iced coffee.</p></div>
             <div className="step" style={{ borderColor: "var(--sand)" }}><div className="step__n">03</div><h3>Roeren</h3><p className="muted">Lost volledig op. Optioneel: melk of creamer voor een latte.</p></div>
           </div>
-        </div>
-      </section>
-
-      <section className="section" id="reviews" style={{ background: "var(--cream-2)" }}>
-        <div className="container">
-          <div className="center">
-            <span className="eyebrow">Reviews</span>
-            <h2>Wat klanten <em>ervan vinden</em></h2>
-          </div>
-          <Reviews />
         </div>
       </section>
 

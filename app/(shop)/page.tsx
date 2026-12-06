@@ -7,7 +7,6 @@ import { Icon, type IconName } from "@/components/Icons";
 import { BundleCards } from "@/components/BundleCards";
 import { Faq } from "@/components/Faq";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { Reviews } from "@/components/Reviews";
 import { getCatalog } from "@/lib/catalog";
 import { homeFaq } from "@/lib/faq";
 import { formatEuro } from "@/lib/money";
@@ -230,16 +229,6 @@ export default async function HomePage() {
         <div className="container">
           <p className="quote reveal">“Koffie was altijd al een ritueel. Wij hebben het alleen wat <span style={{ color: "var(--bark)" }}>dieper</span> gemaakt.”</p>
           <p className="center muted reveal" style={{ marginTop: 20 }}>— The Myco Doc</p>
-        </div>
-      </section>
-
-      <section className="section" id="reviews" style={{ background: "var(--cream-2)" }}>
-        <div className="container">
-          <div className="center">
-            <span className="eyebrow reveal">Reviews</span>
-            <h2 className="reveal">Wat klanten <em>ervan vinden</em></h2>
-          </div>
-          <Reviews compact />
         </div>
       </section>
 
