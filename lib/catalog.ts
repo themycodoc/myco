@@ -3,9 +3,9 @@ import type { PricedVariant, CouponInput } from "@/lib/pricing";
 
 /** Startassortiment: gebruikt door de seed, en als vangnet als de database even niet bereikbaar is. */
 export const DEFAULT_VARIANTS: ReadonlyArray<Omit<PricedVariant, "id"> & { sort: number }> = [
-  { sku: "1x", name: "Proberen", label: "1 zak · 150 g · 30 cups", bags: 1, priceCents: 2995, compareAtCents: null, active: true, sort: 1 },
-  { sku: "2x", name: "Duo", label: "2 zakken · 300 g · 60 cups", bags: 2, priceCents: 5495, compareAtCents: 5990, active: true, sort: 2 },
-  { sku: "3x", name: "Trio", label: "3 zakken · 450 g · 90 cups", bags: 3, priceCents: 7495, compareAtCents: 8985, active: true, sort: 3 },
+  { sku: "1x", name: "Proberen", label: "1 zak · 150 g · 30 cups", bags: 1, priceCents: 3495, compareAtCents: null, active: true, sort: 1 },
+  { sku: "2x", name: "Duo", label: "2 zakken · 300 g · 60 cups", bags: 2, priceCents: 5995, compareAtCents: 6990, active: true, sort: 2 },
+  { sku: "3x", name: "Trio", label: "3 zakken · 450 g · 90 cups", bags: 3, priceCents: 7995, compareAtCents: 10485, active: true, sort: 3 },
 ];
 
 export type Catalog = { variants: PricedVariant[]; stockBags: number; fromDatabase: boolean };
